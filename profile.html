@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Healthy Student</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header><h2>Profil Saya</h2></header>
+
+    <div class="container">
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">👤</div>
+            <p>Kelola data akunmu disini.</p>
+        </div>
+
+        <div class="card">
+            <label>Nama Lengkap</label>
+            <input type="text" id="p-nama" disabled style="background:#222; color:#777;">
+
+            <label>Email Akun</label>
+            <input type="email" id="p-email" disabled style="background:#222; color:#777;">
+
+            <label>Tanggal Lahir</label>
+            <input type="date" id="p-tgl" disabled style="background:#222; color:#777;">
+
+            <button class="logout-btn" onclick="logout()">KELUAR / LOGOUT</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📈</span>Progress</a>
+        <a href="activities.html" class="nav-item"><span class="nav-icon">🏃</span>Activity</a>
+        <a href="consult.html" class="nav-item"><span class="nav-icon">🤖</span>Consult</a>
+        <a href="profile.html" class="nav-item active"><span class="nav-icon">👤</span>Profile</a>
+    </nav>
+    <script src="script.js"></script>
+</body>
+</html>

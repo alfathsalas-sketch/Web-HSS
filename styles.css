@@ -1,0 +1,155 @@
+/* styles.css */
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-muted: #b0b0b0;
+    --primary: #4CAF50; /* Hijau untuk tombol utama */
+    --secondary: #2196F3; /* Biru untuk info */
+    --accent: #FF5252; /* Merah untuk peringatan */
+    --nav-height: 60px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding-bottom: 80px; /* Ruang untuk navbar bawah */
+    max-width: 480px; /* Membatasi lebar agar seperti aplikasi mobile */
+    margin: 0 auto;
+    min-height: 100vh;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+    position: relative;
+}
+
+/* Header */
+header {
+    padding: 20px;
+    background: var(--card-bg);
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-align: center;
+}
+
+.container { padding: 20px; }
+
+/* Kartu & Form */
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+h2, h3 { margin-bottom: 10px; }
+p { line-height: 1.5; color: var(--text-muted); font-size: 0.9rem; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px 0;
+    background: #2c2c2c;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+button:hover { opacity: 0.9; }
+button.logout-btn { background: var(--accent); margin-top: 20px; }
+
+/* Halaman Login */
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Progress & Activities */
+.impact-box {
+    background: rgba(255, 82, 82, 0.15);
+    border: 1px solid var(--accent);
+}
+
+.activity-item {
+    border-left: 4px solid var(--primary);
+    margin-bottom: 20px;
+}
+
+.analysis-result {
+    background: #252525;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
+.tag-plus { color: var(--primary); font-weight: bold; }
+.tag-minus { color: var(--accent); font-weight: bold; }
+.tag-idea { color: var(--secondary); font-weight: bold; }
+
+/* Modal Pop-up (Consult) */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0; top: 0;
+    width: 100%; height: 100%; 
+    background-color: rgba(0,0,0,0.8); 
+    align-items: center; justify-content: center;
+}
+.modal-content {
+    background: var(--card-bg);
+    width: 90%; max-width: 400px;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--primary);
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: popup 0.3s ease-out;
+}
+@keyframes popup { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+
+/* Navigasi Bawah */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    height: var(--nav-height);
+    background: var(--card-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #333;
+    z-index: 20;
+}
+.nav-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.nav-item.active { color: var(--primary); }
+.nav-icon { font-size: 1.4rem; margin-bottom: 2px; }

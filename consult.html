@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consult - Healthy Student</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header><h2>Konsultasi AI</h2></header>
+
+    <div class="container">
+        <div class="card">
+            <p style="margin-bottom:15px;">Isi data tubuhmu untuk mendapatkan rekomendasi gaya hidup dari AI.</p>
+            
+            <label>Tinggi Badan (cm)</label>
+            <input type="number" id="c-tb" placeholder="165">
+
+            <label>Berat Badan (kg)</label>
+            <input type="number" id="c-bb" placeholder="60">
+
+            <label>Latar Belakang Penyakit</label>
+            <input type="text" id="c-penyakit" placeholder="Contoh: Maag, Asma (Kosongkan jika tidak ada)">
+
+            <label>Riwayat Gaya Hidup</label>
+            <textarea id="c-riwayat" rows="3" placeholder="Contoh: Sering begadang, jarang makan sayur, jarang olahraga"></textarea>
+
+            <button onclick="processConsult()">ANALISIS KESEHATAN</button>
+        </div>
+    </div>
+
+    <div id="consultModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: var(--primary); text-align: center;">Hasil Analisis</h3>
+            <hr style="border:0; border-top:1px solid #333; margin:10px 0;">
+            
+            <p><strong>Status Tubuh:</strong> <span id="res-status" style="font-weight:bold; color:#FFD700;">-</span></p>
+            
+            <div style="margin-top:15px;">
+                <p style="color:var(--primary); font-weight:bold;">🥗 Rekomendasi Makanan:</p>
+                
+
+[Image of healthy food plate]
+
+                <p id="res-makanan" style="font-size:0.9rem; color:#ddd;">-</p>
+            </div>
+
+            <div style="margin-top:15px;">
+                <p style="color:var(--secondary); font-weight:bold;">🏃 Rekomendasi Olahraga:</p>
+                <p id="res-olahraga" style="font-size:0.9rem; color:#ddd;">-</p>
+            </div>
+
+            <button onclick="closeModal()" style="margin-top:20px; background:#444;">Tutup</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📈</span>Progress</a>
+        <a href="activities.html" class="nav-item"><span class="nav-icon">🏃</span>Activity</a>
+        <a href="consult.html" class="nav-item active"><span class="nav-icon">🤖</span>Consult</a>
+        <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span>Profile</a>
+    </nav>
+    <script src="script.js"></script>
+</body>
+</html>
